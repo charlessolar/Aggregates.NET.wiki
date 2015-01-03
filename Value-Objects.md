@@ -1,0 +1,1 @@
+Aggregates.NET has opinionated value objects

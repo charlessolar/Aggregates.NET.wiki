@@ -9,18 +9,18 @@ An example project complete with all DDD layers is located here [https://github.
 Aggregates.NET is meant to be used in reaction to a domain command in your system.  Lets look at a sample handle method from NServicebus
 
 ```C#
-        public void Handle(Commands.Create command)
-        {
-            var item = _uow.Repository<Item>().Get(command.ItemId);
-            var serial = item.Entity<SerialNumber>().New(command.SerialNumberId);
+public void Handle(Commands.Create command)
+{
+    var item = _uow.Repository<Item>().Get(command.ItemId);
+    var serial = item.Entity<SerialNumber>().New(command.SerialNumberId);
             
-            serial.Create(command.SerialNumber, command.Quantity, command.Effective, command.ItemId);
+    serial.Create(command.SerialNumber, command.Quantity, command.Effective, command.ItemId);
 
-            _bus.Reply<IdResult>(e =>
-            {
-                e.Id = serial.Id;
-            });
-        }
+     _bus.Reply<IdResult>(e =>
+    {
+        e.Id = serial.Id;
+    });
+}
 ```
 
 In my example domain, Item is an aggregate root with an entity SerialNumber.  Lets go through this line by line:

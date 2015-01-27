@@ -15,11 +15,6 @@ public void Handle(Commands.Create command)
     var serial = item.Entity<SerialNumber>().New(command.SerialNumberId);
             
     serial.Create(command.SerialNumber, command.Quantity, command.Effective, command.ItemId);
-
-     _bus.Reply<IdResult>(e =>
-    {
-        e.Id = serial.Id;
-    });
 }
 ```
 
@@ -42,7 +37,6 @@ To get or create the entity from the aggregate root, you just need to call `.Ent
 ####`serial.Create(command.SerialNumber, command.Quantity ...;`
 This is a method call on our entity.  Inside the entity, if the call is valid an event will be raised to reflect the changed state of the serial entity.
 
-Finally, I reply with the created serial number's Id.  This is purely a demonstration thing, some find it weird to reply to a command at all and its completely up to your project requirements.
 
 ## Documentation
 

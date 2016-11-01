@@ -2,11 +2,11 @@
 
 Thanks for checking out Aggregates.NET - this is a slightly opinionated DDD library meant to help devs connect EventStore and NServicebus with minimal effort and time.  It contains definitions for Aggregate Roots, Entities, and Value Objects which you use in your NServicebus message handlers to process domain commands.  It also contains a specifications implementation based off of [LinqSpecs](https://linqspecs.codeplex.com/) to help model your business rules and validate roots and entities.
 
-You can find VERY simple example projects under the "samples" folder here or if you want to get more complicated check out my other example project complete with all DDD layers here [https://github.com/volak/DDD.Enterprise.Example](https://github.com/volak/DDD.Enterprise.Example).  For Aggregates.NET specific code check out the Inventory domain project located [here](https://github.com/volak/DDD.Enterprise.Example/tree/master/Domain/Domain.Inventory).
+You can find VERY simple example projects under the "samples" folder here or if you want to get more complicated check out my other example project complete with all DDD layers here [https://github.com/volak/DDD.Enterprise.Example](https://github.com/volak/DDD.Enterprise.Example).  For Aggregates.NET specific code check out the domain projects located [here](https://github.com/volak/DDD.Enterprise.Example/tree/master/Domain).
 
 ## Using Aggregates.NET
 
-Aggregates.NET is meant to be used in reaction to a domain command in your system.  Lets look at a sample handle method from NServicebus
+Aggregates.NET is meant to be used in reaction to a domain command in your system.  Lets look at a sample handle method from NServiceBus
 
 ```C#
 public async Task Handle(Commands.Create command, IMessageHandlerContext ctx)

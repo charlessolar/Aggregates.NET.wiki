@@ -1,18 +1,18 @@
 # Welcome
 
-Thanks for checking out Aggregates.NET - this is a slightly opinionated DDD library meant to help devs connect NEventStore and NServicebus with minimal effort and time.  It contains definitions for Aggregate Roots, Entities, and Value Objects which you use in your NServicebus message handlers to process domain commands.  It also contains a specifications implementation based off of [LinqSpecs](https://linqspecs.codeplex.com/) to help model your business rules and validate roots and entities.
+Thanks for checking out Aggregates.NET - this is a slightly opinionated DDD library meant to help devs connect EventStore and NServicebus with minimal effort and time.  It contains definitions for Aggregate Roots, Entities, and Value Objects which you use in your NServicebus message handlers to process domain commands.  It also contains a specifications implementation based off of [LinqSpecs](https://linqspecs.codeplex.com/) to help model your business rules and validate roots and entities.
 
-An example project complete with all DDD layers is located here [https://github.com/volak/DDD.Enterprise.Example](https://github.com/volak/DDD.Enterprise.Example).  For Aggregates.NET specific code check out the Inventory domain project located [here](https://github.com/volak/DDD.Enterprise.Example/tree/master/Domain/Domain.Inventory).
+You can find VERY simple example projects under the "samples" folder here or if you want to get more complicated check out my other example project complete with all DDD layers here [https://github.com/volak/DDD.Enterprise.Example](https://github.com/volak/DDD.Enterprise.Example).  For Aggregates.NET specific code check out the Inventory domain project located [here](https://github.com/volak/DDD.Enterprise.Example/tree/master/Domain/Domain.Inventory).
 
 ## Using Aggregates.NET
 
 Aggregates.NET is meant to be used in reaction to a domain command in your system.  Lets look at a sample handle method from NServicebus
 
 ```C#
-public void Handle(Commands.Create command)
+public async Task Handle(Commands.Create command, IMessageHandlerContext ctx)
 {
-    var item = _uow.Repository<Item>().Get(command.ItemId);
-    var serial = item.Entity<SerialNumber>().New(command.SerialNumberId);
+    var item = await _uow.Repository<Item>().Get(command.ItemId);
+    var serial = await item.Entity<SerialNumber>().New(command.SerialNumberId);
             
     serial.Create(command.SerialNumber, command.Quantity, command.Effective, command.ItemId);
 }
@@ -20,14 +20,14 @@ public void Handle(Commands.Create command)
 
 In my example domain, Item is an aggregate root with an entity SerialNumber.  Lets go through this line by line:
 
-####`var item = _uow.Repository<Item>().Get(command.ItemId);`
+####`var item = await _uow.Repository<Item>().Get(command.ItemId);`
 This will retrieve the aggregate root Item with id ItemId from the event store.  In Aggregates.NET you can use IDs of whatever type you wish.  Normally though I would suggest `Guid`, `String`, or `Int`.  If one of the last two, you **must** be sure they are unique to the entire bucket.
 
 
 > Important to note is you **can** mix id types from aggregate to aggregate and even among entities inside 1 aggregate!
 
 
-####`var serial = item.Entity<SerialNumber>().New(command.SerialNumberId);`
+####`var serial = await item.Entity<SerialNumber>().New(command.SerialNumberId);`
 To get or create the entity from the aggregate root, you just need to call `.Entity<[EntityType]>` the entity repository will be returned to you which you can use to create a new entity - `.New` - or retreive an existing one - `.Get`.
 
 

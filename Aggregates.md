@@ -1,10 +1,10 @@
 # Aggregate Roots
 
-[Example Aggregate Root](https://github.com/volak/DDD.Enterprise.Example/blob/master/Domain/Domain.Inventory/Items/Item.cs)
+[Example Aggregate Root](https://github.com/volak/DDD.Enterprise.Example/blob/master/Domain/Domain.Accounting.Aggregates/Account/Account.cs)
 
-Roots in Aggregates.NET are defined as Entities who can hold other Entities.  Functionally they are identical to Entities, except they have added methods to retrieve Entities.
+Roots in Aggregates.NET are defined as the root Entity in a tree of potential children.  Functionally they are identical to Entities, except that aggregate roots are able to be retrieved from the UnitOfWork instance itself whereas entities need to be retrieved from a parent aggregate or entity.
 
-They are loaded by accessing the root repository from the unit of work instance.  All changes while handling a message from NServicebus are not committed until the unit of work is terminated via NServicebus.  
+They are loaded by accessing the root repository from the unit of work instance.  All changes while handling a message from NServiceBus are not committed until the unit of work is terminated via NServiceBus.  
 
 `_uow.Repository<[Root]>().Get([Id]);`
 
@@ -14,5 +14,5 @@ Roots also need to define a set of Handle methods which correspond to events it 
 
 ## Entities vs Roots
 
-Debated all over DDD message boards.  In Aggregates.NET roots ARE entities but only roots can contain entities.  Entities are also not stored as independent streams.  They are stored inside the aggregate's event stream - so in essence entities cannot exist without an aggregate root.
+Debated all over DDD message boards.  In Aggregates.NET everything starts with the root entity.  From there you can have infinite parenthood of child entities.  An example would be an aggregate root `Account` which would have a child entity `Entry` perhaps.  And you can even add a child entity to `Entry` if you like - though obviously your business language would determine what objects exist and their relations.
 

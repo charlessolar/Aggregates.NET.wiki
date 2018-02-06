@@ -20,21 +20,21 @@ public async Task Handle(Commands.Create command, IMessageHandlerContext ctx)
 
 In my example domain, Item is an aggregate root with an entity SerialNumber.  Lets go through this line by line:
 
-####`var item = await _uow.Repository<Item>().Get(command.ItemId);`
+#### `var item = await _uow.Repository<Item>().Get(command.ItemId);`
 This will retrieve the aggregate root Item with id ItemId from the event store.  In Aggregates.NET you can use IDs of whatever type you wish.  Normally though I would suggest `Guid`, `String`, or `Int`.  If one of the last two, you **must** be sure they are unique to the entire bucket.
 
 
 > Important to note is you **can** mix id types from aggregate to aggregate and even among entities inside 1 aggregate!
 
 
-####`var serial = await item.Entity<SerialNumber>().New(command.SerialNumberId);`
+#### `var serial = await item.Entity<SerialNumber>().New(command.SerialNumberId);`
 To get or create the entity from the aggregate root, you just need to call `.Entity<[EntityType]>` the entity repository will be returned to you which you can use to create a new entity - `.New` - or retreive an existing one - `.Get`.
 
 
 > Note that entities are NOT loaded when the aggregate is retrieved.  Aggregates.NET will look at the entire event stream and only hydrate the aggregate with the events corresponding to its ID.  This is different from most other frameworks so be careful.
 
 
-####`serial.Create(command.SerialNumber, command.Quantity ...;`
+#### `serial.Create(command.SerialNumber, command.Quantity ...;`
 This is a method call on our entity.  Inside the entity, if the call is valid an event will be raised to reflect the changed state of the serial entity.
 
 

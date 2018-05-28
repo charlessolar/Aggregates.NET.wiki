@@ -4,8 +4,8 @@ The `Aggregates.NET.Testing` package contains hooks into our internal processes 
 
 There are tests using this package in the samples folder - specifically:
 
-* [Hello World](../../samples/1.%20HelloWorld/1.%20Tests/World.cs)
-* [Children](../../samples/3.%20Children/3.%20Tests/World.cs)
+* [Hello World](../samples/1.%20HelloWorld/1.%20Tests/World.cs)
+* [Children](../samples/3.%20Children/3.%20Tests/World.cs)
 
 To test your handlers you'll need to implement three phases:
 

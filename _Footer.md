@@ -1,1 +1,1 @@
-(c) Aggregates.NET 2017
+(c) Aggregates.NET 2018

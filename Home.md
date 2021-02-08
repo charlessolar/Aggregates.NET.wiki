@@ -2,7 +2,7 @@
 
 Thanks for checking out Aggregates.NET - this is a slightly opinionated DDD library meant to help devs connect EventStore and NServiceBus with minimal effort and time.  It contains definitions for Entities, and Value Objects which you use in your NServicebus message handlers to process domain commands.  It also contains a specifications implementation based off of [LinqSpecs](https://linqspecs.codeplex.com/) to help model your business rules and validate roots and entities.
 
-You can find VERY simple example projects under the "samples" folder here.  There is also a TodoMVC-style example here [https://github.com/volak/TodoMVC-DDD-CQRS-EventSourcing](https://github.com/volak/TodoMVC-DDD-CQRS-EventSourcing).  For Aggregates.NET specific code check out the domain projects located [here](https://github.com/volak/TodoMVC-DDD-CQRS-EventSourcing/tree/master/src/Domain/Todo).
+You can find VERY simple example projects under the "samples" folder here.  There is also a TodoMVC-style example here [https://github.com/charlessolar/TodoMVC-DDD-CQRS-EventSourcing](https://github.com/charlessolar/TodoMVC-DDD-CQRS-EventSourcing).  For Aggregates.NET specific code check out the domain projects located [here](https://github.com/charlessolar/TodoMVC-DDD-CQRS-EventSourcing/tree/master/src/Domain/Todo).
 
 ## Using Aggregates.NET
 
@@ -39,4 +39,4 @@ This is a method call on our entity.  Inside the entity, if the call is valid an
 
 ## Need Help?
 
-* If you have found a bug or need help understanding something please create a [issue](https://github.com/volak/Aggregates.NET/issues).  
+* If you have found a bug or need help understanding something please create a [issue](https://github.com/charlessolar/Aggregates.NET/issues).  

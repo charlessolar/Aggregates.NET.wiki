@@ -1,1 +1,1 @@
-(c) Aggregates.NET 2021
+(c) Aggregates.NET 2023
